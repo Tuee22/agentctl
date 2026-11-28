@@ -21,7 +21,7 @@ This phase's verdict evaluates the `linux` and `windows` halves ([T.V](developme
 
 | Requirement | Oracle | Observer | Mutants | Tests |
 |---|---|---|---|---|
-| R7 — Native launch, handoff and logged-out refusal | `tests/oracles/mux_commands.toml` | real: installed agent status commands refusing in isolated private configuration on the named host; observer: nonce-bound native reattachment and child-handoff exit-status observations | none — closure-owned mutants with all their killers follow P0-18 | `tests/e2e/test_launch.py::test_rerun_reattaches_without_preflight`, `tests/integration/test_handoff.py::test_child_mode_propagates_exit_status`, `tests/integration/test_agent_real.py::test_logged_out_by_construction` |
+| R7 — Native launch, handoff and logged-out refusal | `tests/oracles/mux_commands.toml`, `tests/oracles/auth_status.toml`, `tests/oracles/preflight.toml` | observer: nonce-bound native fake-agent logged-out, missing-agent and login-shaped refusals, reattachment and child-handoff exit-status observations on the named host, with no installed agent CLI started (D-172) | none — closure-owned mutants with all their killers follow P0-18 | `tests/e2e/test_launch.py::test_rerun_reattaches_without_preflight`, `tests/integration/test_handoff.py::test_child_mode_propagates_exit_status`, `tests/e2e/test_launch.py::test_preflight_failure_leaves_nothing` |
 | R17 — Native supervisor stop keeps sessions | `tests/oracles/forbidden_actions.toml` | observer: nonce-bound native session and process observations across a supervisor stop | none — closure-owned mutants with all their killers follow P0-18 | `tests/e2e/test_supervisor_scenarios.py::test_stop_supervisor_keeps_sessions` |
 | R16 — Windows owned-resource and artifact evidence | `tests/oracles/backend_profiles.toml` | real: native Windows owned-resource cleanup and running-artifact identity on the named host | none — closure-owned mutants with all their killers follow P0-18 | `tests/integration/test_owned_resources.py::test_native_windows_ownership_and_cleanup`, `tests/integration/test_psmux_isolation.py::test_manifest_matches_running_backend` |
 
@@ -46,7 +46,7 @@ A native Windows run confirms, through public commands, each lower item that no 
 
 **Status**: Planned
 **Implementation**: none — this sprint records acceptance evidence
-**Validation tests**: `tests/e2e/test_launch.py::test_rerun_reattaches_without_preflight`, `tests/integration/test_handoff.py::test_child_mode_propagates_exit_status`, `tests/e2e/test_supervisor_scenarios.py::test_stop_supervisor_keeps_sessions`, `tests/integration/test_agent_real.py::test_logged_out_by_construction`
+**Validation tests**: `tests/e2e/test_launch.py::test_rerun_reattaches_without_preflight`, `tests/integration/test_handoff.py::test_child_mode_propagates_exit_status`, `tests/e2e/test_supervisor_scenarios.py::test_stop_supervisor_keeps_sessions`, `tests/e2e/test_launch.py::test_preflight_failure_leaves_nothing`
 **Mutants**: none — closure-owned mutants with all their killers follow P0-18
 **Closes**: none
 **Docs to update**: none — this sprint changes no page; the Governance pages already state its mechanics (D-148)
@@ -57,13 +57,13 @@ Native application and lifecycle receipts supplies its complete owned contract t
 
 #### Deliverables
 
-Record native Windows executable/PATHEXT, folder case identity, argv, UTF-8, trampoline exit status, managed/adopted lifecycle and real guarded-supervisor receipts. Agent status branches assert their observed refusal or launch without sending live prompts. Once P0-18 lets a row cite mutants owned within its closure, each Gate Integrity row of this phase cites them with every killer.
+Record native Windows executable/PATHEXT, folder case identity, argv, UTF-8, trampoline exit status, managed/adopted lifecycle and real guarded-supervisor receipts. Agent status branches run only against the native fake agent and assert its observed refusal or launch without sending live prompts; no node this phase cites probes or starts an installed agent CLI (D-172, D-179). Once P0-18 lets a row cite mutants owned within its closure, each Gate Integrity row of this phase cites them with every killer.
 
 Owed Windows items are discharged only when the `real` or `observer` citations of their source rows pass natively here; value and model-backed citations never discharge them (D-159, D-175).
 
 #### Validation
 
-Run public commands against native psmux and native fake agents. Preserve exact bytes, instance identities and native stop/lock behavior; a stopped supervisor never kills a target. Native status probes use copied private or empty test state, never login operations.
+Run public commands against native psmux and native fake agents. Preserve exact bytes, instance identities and native stop/lock behavior; a stopped supervisor never kills a target. Status probes reach only the registered fake agent in run-owned state; no installed agent CLI runs on this host, no test reads agent credentials and no login operation runs (D-172).
 
 Every node in **Validation tests** passes in a verified run and every named mutant is killed per [T.K](development_plan_standards.md#tk-kill) at stage 2.
 

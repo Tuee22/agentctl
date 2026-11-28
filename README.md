@@ -36,7 +36,8 @@ Haskell owns runtime provisioning. Never stage, commit, push or move HEAD as an 
 
 On Windows, Linux validation uses a dedicated right-sized Debian VirtualBox VM with all Linux dependencies and a
 verified bind mount of the live Windows checkout. Guest evidence is Linux evidence only; native Windows and macOS
-evidence remain separate. Read the [validation runbook](documents/operations/validation_runbook.md) before
+evidence remain separate. Behaviour is tested against pure environment models, so the same suite runs on every
+host, and tests touch only what their run creates or reads read-only, never your agent sessions, multiplexer sessions or other VMs; only live acceptance, in the dedicated VM, uses your agent login. Read the [validation runbook](documents/operations/validation_runbook.md) before
 preparing resources.
 
 ## Related

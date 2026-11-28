@@ -50,14 +50,16 @@ bound to declared effect interpreters
 `--stepwise` to `agentctl check`.
 
 Every test touches only the closed list of
-[§ Q](DEVELOPMENT_PLAN/development_plan_standards.md#q-containment-and-user-state-protection): run-owned temp
-roots, processes it starts, private multiplexer servers under run-owned names and read-only prepared state, never
-the user's agent CLIs, credentials, settings or sessions, installers, the registry, the OS clipboard or other VMs
-(D-172). Until rows P0-34 to P0-38 of
+[§ Q](DEVELOPMENT_PLAN/development_plan_standards.md#q-containment-and-user-state-protection): run-owned temp roots,
+processes it starts, private multiplexer servers under run-owned names, read-only copies of host-installed tools,
+read-only prepared state and loopback networking; outside the `linux-live` half on the bound dedicated guest it
+never touches the user's agent CLIs, credentials, settings or sessions, installers, the registry, the OS clipboard
+or other VMs (D-172). Until rows P0-34 to P0-38 of
 [Governance and phase evidence](DEVELOPMENT_PLAN/phase-0-governance-and-phase-evidence.md#remaining-work) land, run
 no pytest session, `test_corpus` case, native Haskell test run or `agentctl check` natively on the Windows host or
-the Mac; only the in-process plan and document validators run there, and all testing runs in the dedicated guest.
-Native Windows test runs also wait for the containment arm of R28.1 (D-181).
+the Mac; there only in-process checks (the plan and document validators, the ratchet and the search-only check) and
+the runbook's preparation, such as the VirtualBox binder, run, and all testing runs in the dedicated guest. Native
+Windows test runs also wait for the containment arm of R28.1 (D-181).
 
 ## Testing-Cost Method
 
@@ -92,9 +94,17 @@ Testing is costly; be specific and targeted, and never run the complete gate unn
    any protected mutant's search text.
 6. **Rerun Haskell killers through the gate's path.** Rerun a `haskell:` killer through
    `tests/governance/test_mutants.py::test_corpus[<mutant>]`, never by calling cabal directly.
-7. **Run the live half only when needed.** Each `linux-live` run starts logged-in agent sessions and uses quota,
-   so run it only before marking a sprint of Linux live and clean acceptance Done or when `selection:` names that
-   half.
+7. **Run the live half only when needed.** Each run that natively evaluates `linux-live` starts logged-in agent
+   sessions and uses quota. The gate takes no arguments and qualifies that half only from sealed host facts, so the
+   trigger is preparation (D-186): give the guest the credentials of
+   [Agent Credentials in the VM](documents/operations/validation_runbook.md#agent-credentials-in-the-vm) only for a
+   guest gate before marking a sprint of Linux live and clean acceptance Done, when `selection:` names that half or
+   `setup <n> agents-logged-in`, or for a rerun under rule 1 in the guest of a failing live node or its
+   `test_corpus[<mutant>]` case, and remove the shares, symlinks and any copies after that run. On every other gate
+   or sweep the probe reports absence and each live node takes its refusal branch, while each phase reads
+   `linux-live` from its current stored receipt
+   ([T.V](DEVELOPMENT_PLAN/development_plan_standards.md#tv-verdict) V8), so `setup <n> agents-logged-in` is
+   selected only for a phase with none, and a Done phase whose identity is unchanged never selects a live run.
 
 ## Source Doctrine
 
@@ -104,8 +114,8 @@ total pure calculations, structural parsing and explicit effects. Migration incl
 Haskell owns runtime host policy, Debian tmux and Windows private Rust/psmux source-build workflows.
 The application never installs or logs in agent CLIs and fails clearly when one is missing; validation agents
 install them in the VM as setup. Haskell effects reach the OS only through records of operations at the raw OS
-boundary, with one native and one model interpreter per subsystem, so behaviour runs as model twins on every host
-(D-173).
+boundary, with one native and one model interpreter per subsystem, so behaviour runs as model twins on every run of
+each family its source executes on ([T.X](DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms), D-173).
 
 ## Repository Authority
 
@@ -113,9 +123,11 @@ Never run `git add`, `git commit` or `git push`, or move HEAD. Commits, human re
 actions inside a run never gate closure or phase advancement, and no run, check or agent answers a dialog; host
 provision recorded in [Validation Hosts](DEVELOPMENT_PLAN/README.md#validation-hosts) changes only selection
 ([T.C](DEVELOPMENT_PLAN/development_plan_standards.md#tc-ceiling) C7, D-128). Never call the core executable or
-cabal directly; the application and its gate own those invocations. Source/backend preparation is
-application-owned work outside ordinary checks and tests. Check never prompts; tests never run real package
-managers, sudo, installers, login or answered dialogs.
+cabal directly; the application and its gate own those invocations. Source/backend preparation is application-owned
+work outside ordinary checks and tests, except the harness provisioning: the Windows gate leg that runs agentctl's
+own psmux provisioning once per run, never per mutation, in a validation-only private root
+([§ Q](DEVELOPMENT_PLAN/development_plan_standards.md#q-containment-and-user-state-protection), D-180). Check never
+prompts; tests never run real package managers, sudo, installers, login or answered dialogs.
 
 ## VirtualBox Linux Validation
 
@@ -186,8 +198,9 @@ VM agents use the host login, as
 - only `~/.claude/.credentials.json` and `~/.codex/auth.json` are symlinked, and the guest keeps its own writable
   `~/.claude.json` and settings;
 - binaries are never mounted, and the host stays the single writer of refreshed tokens;
-- if the status probe fails, or the tokens desynchronize, copy those two files with mode 0600 instead, keep the
-  host originals intact and record the choice in host facts.
+- if the status probe fails on a run prepared for the live half, or the tokens desynchronize, copy those two files
+  with mode 0600 instead, keep the host originals intact, record the choice in host facts and remove the copies
+  after that run.
 
 Still forbidden: login commands and login keystrokes; changing other VMs or sessions; wildcard permissions; and
 changing host credentials, shell profiles, selected toolchain defaults or host agent configuration beyond the

@@ -115,7 +115,8 @@ runtime package-manager execution path.
 
 Bootstrap privilege changes use the bootstrap consent contract. Runtime privilege changes occur only in the
 Haskell runtime planner. Ordinary tests veto real package-manager and sudo invocations on both paths; native
-preparation uses explicitly owned setup environments outside ordinary test execution. The spawn audit pairs
+preparation is one-time host setup outside gate runs or agentctl's own provisioning in a validation-only private
+root, never ordinary test execution or a disposable OS environment (D-171, D-180). The spawn audit pairs
 each absence assertion with an observed allowed operation so an inactive observer cannot prove isolation.
 
 ## Single Owners

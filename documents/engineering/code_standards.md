@@ -198,7 +198,8 @@ library's `shlex` for the shell-quoted `ID` and `VERSION_ID` fields of `os-relea
 **Tests.** `unittest.mock` is banned. The target is that `monkeypatch` serves only `setenv`, `delenv` and `chdir`,
 with effects observed through the spawn audit and the fake agent ([testing](testing.md#observers-and-nonces)): any
 other substitution of a first-party attribute, host identity, native library or handle is inadmissible from stage 2
-([T.E](../../DEVELOPMENT_PLAN/development_plan_standards.md#te-unspoofable-test) E4), and per-file caps freeze the
+([T.E](../../DEVELOPMENT_PLAN/development_plan_standards.md#te-unspoofable-test) E4), except as the answers of a
+registered environment model bound to a declared effect interpreter (E7, D-174), and per-file caps freeze the
 existing ones as substituting-test shapes of the deletion ledger. Code is never restructured only to change
 coverage; a host-state guard stays only where real state on its family reaches it
 ([T.S](../../DEVELOPMENT_PLAN/development_plan_standards.md#ts-defended-spoofs) S11).

@@ -341,8 +341,8 @@ text shows the byte record was live. On the `linux-live` half, with logged-in ag
 ([T.X](../../DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms)), the live run sends nothing
 (`tests/live/test_live_supervision.py::test_live_watch_sends_nothing`). That confirmation is owed to
 [Linux live and clean acceptance](../../DEVELOPMENT_PLAN/phase-12-linux-live-and-clean-acceptance.md), which cites
-the acceptance node `tests/live/test_live_supervisor.py::test_live_supervisor_never_sends` that
-[Recovery and supervisor](../../DEVELOPMENT_PLAN/phase-8-recovery-and-supervisor.md) builds.
+the acceptance node `tests/live/test_live_supervisor.py::test_live_supervisor_never_sends` in a module it owns
+(D-179).
 
 The supervisor-scenario rows are evaluated through a model interpreter of the supervisor's effect records, and a
 test sends console control events only to a console the run created whose attached processes are all run-owned

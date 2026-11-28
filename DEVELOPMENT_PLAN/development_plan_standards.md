@@ -56,7 +56,8 @@ later phase q, A1 and A2 hold.
     foreign-family branch of a Haskell or C source stays with its owner as a host-declared region (T.X), whose
     native confirmation is owed as below (D-162). A mutant moves to
     its target's owner (T.M M1) with a decision row naming each protected id. A test node moves to the owner of
-    the contract it discriminates. Confirmation a lower phase cannot observe is `owed:` to a later phase whose lane
+    the contract it discriminates, and a node that starts an agent CLI lies in a module of Linux live and
+    clean acceptance (T.X). Confirmation a lower phase cannot observe is `owed:` to a later phase whose lane
     includes that family or half and whose closure contains the source, paired with that phase's Confirms line;
     it is never a gap in the lower verdict.
   - A ledger row's Location lies in artifacts owned within the closure of its Deleted-by phase; a migration
@@ -89,9 +90,9 @@ later phase q, A1 and A2 hold.
 | Per-half verdicts; foreign halves from stored receipts | — | per-half verdict, with V3–V6 and V10 judged per half of the lane and mutants applicable per half; nodes declared to a half; receipt store with byte-for-byte import and export |
 | Gate evidence `none recorded` or `current verdict`, with no dated row | `plan.evidence-rows` (an acceptance phase covering its input closure stays Planned or Active; another records a dated row once Done) | `current verdict` accepted |
 | Non-disruptive gate environment | — | host facts observed once by the parent and sealed for every child, so the host fixture spawns nothing and agent probes run only on the bound dedicated guest; a run-owned test environment for the pytest leg, nested sessions and every killer child, with live inputs only for `linux-live` nodes; per-killer deadlines that reap every descendant; vetoes on resolved spawn paths outside the allowed roots, on registry and clipboard calls and on signals to unregistered processes (§ Q, D-172) |
-| Derived evidence classes | — | each node's class derived from the nonce-bound records that its interpreters write, never declared by its author (T.E E5, D-175) |
+| Derived evidence classes | — | each node's class derived from the class records that production native interpreters write of its subject's effects, from the witness records that it asserts on and from its binding modules' imports, never declared by its author, a spawn that a test or its harness performs itself writing no class record and `observer` needing an independent witness record that the node registers and asserts on, never a gate-wide containment record; derived and joined per half, so on each half the classes of a Gate Integrity row's cited cases that are evidence of that half lie within its non-owed kinds and over the halves of its lane equal them, and a node of a host-declared test module is evidence only on its families' runs; a self-verifying phase with no `real` or `observer` citation that is evidence of a half of its lane has a V3 gap on that half (T.E E5, D-175, D-183, D-184) |
 | Oracle `amends` cases as records | — | an appended `amends` case binds the hash of the row it amends and a decision row naming that row's id, and the run lists it; a transcript row is never amended (T.G, D-174) |
-| Half-declared branch assertion | — | half-declared nodes collected and executed on every run, each asserting the branch its half's sealed qualification requires; a qualifying `linux-live` run holds an observer record of the installed agent from each live node; a declaration admitted only when observed, and never moving a mutant's owner without a T.G record listed in the run (§ O, D-150, D-179) |
+| Half-declared branch assertion | — | half-declared nodes collected and executed on every run, each asserting the branch its half's sealed qualification requires; a qualifying `linux-live` run holds an observer record of the installed agent from each live node; a declaration admitted only when observed, never moving a mutant's owner without a T.G record listed in the run and never moving a failure from its module's owner (§ O, D-150, D-179, D-188) |
 | Killer grammar for suites and live rows | — | suite-qualified `haskell:<suite>/<Group>/<case>` killers beside the present form; `linux-live` nodes as killers only of rows declared wholly to that half (T.K K6, D-163, D-179) |
 | Model admission and closed-list source rules, owned by [Python discipline and gate integrity](phase-1-python-discipline-and-gate-integrity.md) | — | model registry and independence; conformance only from ratcheted rows; model adequacy; conformance-gated kills; seed rows with a nonce-seeded baseline; the revised E4 with the per-file caps lifted; the source rules of the closed list (T.E E3, E4 and E7, T.K K7, T.M M5, T.S S12–S15, D-174) |
 | Harness provisioning, owned by [Windows toolchain and psmux build](phase-9-windows-toolchain-and-psmux-build.md) | — | a Windows gate leg that runs agentctl's own psmux provisioning once per run, never per mutation, in a validation-only private root with pinned, digest-checked downloads and bounded parallelism, its code mutants killed by installer and toolchain models (§ Q, D-180) |
@@ -236,17 +237,22 @@ silently.
   run-owned real resources of the named host, namely helper processes, registered stand-in executables among
   them, private multiplexer servers and the harness provisioning
   ([§ Q](#q-containment-and-user-state-protection)).
-- `observer`: nonce-bound independent observation of effects, bytes or resource identities within the closed
-  list of § Q; an environment model's trace is `value`, never `observer`.
+- `observer`: nonce-bound independent observation of effects, bytes or resource identities within the closed list of
+  § Q. The trace of a model interpreter in a model-backed node is `value`, never `observer`; a registered stand-in
+  executable that the subject starts through a production native interpreter, such as the fake agent, answers as a
+  model under E7, but its nonce-bound record of the argv, environment and bytes it received observes a real effect
+  and is `observer` evidence when the node reads it as an observation; read only for nonce, identity and
+  owned-teardown checks, it is a containment record and leaves the node `real` (D-183, D-184).
 - `owed`: native or live confirmation a lower phase cannot observe, assigned per § A A3 to one later receiver
   whose lane includes that family or half and paired with that receiver's Confirms line; only `real` or
   `observer` citations discharge it (T.V).
 
-A node's class is derived from the nonce-bound records that its interpreters write, never declared by its author
-(T.E E5, D-175). A documented fixture supports classification consistency, not a real agent screen claim, and an
-environment model supports only the behavior that its conformance rows anchor ([T.C](#tc-ceiling) C8). A test
-counts as evidence only when [T.E](#te-unspoofable-test) admits it in its citing context at the citing phase's
-stage (T.W). Finite tests have declared bounds; they prove neither universal totality nor invisible agent state
+A node's class is derived from the class records that production native interpreters write of its subject's effects,
+from the witness records that its assertions read and from its binding modules' imports, never declared by its
+author (T.E E5, D-175, D-184). A documented fixture supports classification
+consistency, not a real agent screen claim, and an environment model supports only the behavior that its
+conformance rows anchor ([T.C](#tc-ceiling) C8). A test counts as evidence only when [T.E](#te-unspoofable-test)
+admits it in its citing context at the citing phase's stage (T.W). Finite tests have declared bounds; they prove neither universal totality nor invisible agent state
 (T.C C5). Manual review, a commit, answered dialog, fixture capture request or fabricated attestation is never
 gate evidence.
 
@@ -269,7 +275,7 @@ New source rules have alias-aware positive/refusing controls and mutants in agen
 migration covers product, checker, harness, tests, environment models and native boundary declarations. Checker
 labels do not exempt mutable state or opaque types. No package/library is adopted solely to impose this
 doctrine; QuickCheck, through the `TestSource` wrapper, is adopted for testing as a product-closure dependency
-once its versions and native builds are verified (D-176).
+once its versions and its Linux native build are verified (D-176, D-182).
 
 ### N. The Single Gate, Gate Kinds and Host Lanes
 
@@ -375,7 +381,8 @@ build root in it is nonce-registered and owned (D-172):
   constructed `PATH` of run-owned shims.
 - **Private tmux or psmux servers under run-owned names.** Every invocation carries a private home, an absolute
   `PSMUX_DATA_DIR`, `PSMUX_NO_WARM=1`, a private `TMUX_TMPDIR` and no inherited `TMUX`.
-- **Read-only copies of host-installed tools**, such as ghcup, tmux and psmux, under private routing.
+- **Read-only copies of host-installed tools**, such as ghcup, tmux and psmux, under private routing; a copied
+  installer such as ghcup answers only read-only queries, such as its version check, and never installs.
 - **Prepared state**, read only.
 - **Loopback networking.** Only the `linux-live` half and the pinned downloads of the harness provisioning
   reach further.
@@ -461,8 +468,9 @@ folders, mounted read-only at `/mnt/host-agents/{claude,codex}`. Only `~/.claude
 `~/.codex/auth.json` are symlinked; the guest keeps its own writable `~/.claude.json` and settings; binaries are
 never mounted, and the host stays the single writer of refreshed tokens. If the status probe fails, or the
 tokens desynchronize, those two files are copied with mode 0600 instead and the choice is recorded in host
-facts. Credential copies remain private. The guest can refresh the shared login while host sessions use it
-([T.C](#tc-ceiling) C10).
+facts. Credential copies remain private. The shares, links and copies are attached only for a guest gate or focused
+rerun that a live-half trigger of the testing-cost method calls for and are removed after it (D-186). The guest can
+refresh the shared login while host sessions use it ([T.C](#tc-ceiling) C10).
 
 Login commands and login keystrokes, changes to other VMs or sessions, wildcard permissions and changes to host
 agent configuration beyond the allowlist remain forbidden. When a capability is missing, its probe reports
@@ -506,8 +514,9 @@ clause they rely on instead of restating it (§ J). They rest on eight testing p
 1. Behavior is proven by unchanged production code against conformant environment models (E3, E7).
 2. The subject is never substituted (E4).
 3. Tests touch only the closed list of [§ Q](#q-containment-and-user-state-protection).
-4. Only the thin native layer, private multiplexer servers and the harness provisioning earn `real` evidence
-   (§ L).
+4. Only production code through production native interpreters, acting on run-owned helper processes (registered
+   stand-in executables among them), private multiplexer servers and the harness provisioning, earns `real`
+   evidence (§ L).
 5. One census runs on every host (§ N, § O).
 6. Live and clean acceptance happen only in the dedicated VM (§ N).
 7. No host restart and no disposable OS environment ever supplies setup or evidence (§ Q).
@@ -561,7 +570,7 @@ Each defended spoof names the stage that first enforces it (T.W).
 - S17 a half-declared node passing by a branch other than the one its half's sealed qualification requires, or
   a live node on a qualifying run with no observer record of the installed agent (stage 1).
 - S18 value evidence presented as native: a model-backed node offered as `real` or `observer` evidence
-  (stage 1).
+  (stage 1 for a model of a registered model module; stage 2 for one built elsewhere, which S12 refuses).
 
 #### T.E Unspoofable test
 
@@ -585,11 +594,39 @@ names the oracles of E3 (D-160). T is admissible in context c of phase p in run 
   model, and a stand-in executable that answers a third-party command is such a model too (T.X, D-174). T sets,
   deletes and wraps no first-party attribute, uses no mock framework, and fakes no host identity, native library
   or handle except as the answers of such a model through a declared effect interpreter.
-- E5 Classified (stage 1): the class is derived from the nonce-bound records that the interpreters write during
-  T's call phase, never declared by its author. A model-backed node (T.X) derives `value`; `real` and
-  `observer` derive only from records of production native interpreters acting, with no model interpreter, on
-  run-owned resources, on read-only prepared state or on the `linux-live` half; and a declared class, such as a
-  marker or a group name, equals the derived class (§ L, D-175).
+- E5 Classified (stage 1): the class is derived, never declared by its author, from the class records of T's call
+  phase, from the witness records that T's assertions read beside them and from the static import closure of T's
+  binding modules, since a pure model interpreter writes no record (D-173, D-184). A class record is a nonce-bound
+  record that a production native interpreter writes of an effect of T's subject, under the run nonce and record
+  root that T's gate leg passes: in T's process, through the interpreter bound to the subject's declared
+  effect-interpreter parameter or called as the subject of a native twin, or inside a product, evaluator or
+  native-test executable or child interpreter that T starts, to which the pytest leg passes them in the run-owned
+  environment (P0-39). A spawn that T or its harness performs itself, directly or through the application's
+  internal-execution boundary (`build.execute_binary`), such as its start of an evaluator, a child interpreter, a
+  build, a registered stand-in or the subject's executable, goes through the harness spawn entry of the Python
+  process foundation and writes no class record, so a node that reaches a pure subject or a model only through such
+  spawns derives `value`, and so does every conformance case. T's binding modules are, for a pytest node, its
+  module, every `conftest.py` that pytest applies to it and every checkout module that pytest loads as a plugin,
+  and, for a Haskell case, the closed module that its `TestSource` path names (D-184); in their closure a dynamic
+  import counts as an import of its literal target, and a non-literal one in a module of `tests/` as an import of
+  every registered model module. A model-backed node (T.X) derives `value`, and so does a node whose binding
+  modules' import closure contains a registered model module other than one that only builds a registered stand-in
+  executable. Any other node derives `real` or `observer` only from class records of production native interpreters
+  acting, with no model interpreter, on run-owned resources, on read-only prepared state or on the `linux-live`
+  half. Such a node derives `observer` when it registers an independent witness under the run nonce for a resource
+  that those records name, namely a receiver, a process or filesystem observer, a spawn audit that the node installs
+  or a registered stand-in that records what it received, and its assertions read that witness's record through the
+  harness's observation reader, which marks it observed in the case's records; an admitted half-declared node also
+  derives `observer` on a run that natively evaluates its half, since its admission reads that half's observer
+  record (P0-37). Otherwise such a node derives `real`, and every other node derives `value`. The records of the
+  gate-wide containment layer, namely the spawn vetoes, the owned-resource and observer registries that serve
+  teardown and the run-owned environment, never make a node `observer`, and a registered stand-in's record that the
+  harness reads only to check its nonce and identity and to register its process for owned teardown is such a
+  containment record (§ Q, D-183). A node or Haskell case of a test module that the host-declaration file declares
+  to some families is evidence only on those families' runs: on another family's run it executes its pure or refusal
+  branch, derives `value`, is judged by E1 alone and is no evidence of that run's halves (§ N). Wherever T is
+  evidence, a declared class, such as a marker or a group name, equals the derived class, so a Haskell group ending
+  in `Real` lives in a closed test module that imports no model module (§ L, D-175, D-183, D-184).
 - E6 Native: a `real` or `observer` claim for family f counts only on a run whose sealed host family is f.
 - E7 Conformant (stage 2): every environment model that T uses is built by a registered model module, imports
   only raw boundary types, passes all its conformance cases in r, and has owner mutants that those cases alone
@@ -607,14 +644,14 @@ A mutant m is killed in r if and only if, in a scratch copy of r's census:
   teardown pass.
 - K4: the target is restored, and (stage 2) the scratch digest equals the census.
 - K5 (stage 2, new rows): the reason is a literal in the killer and absent from the target and the replacement.
-- K6 (stage 2): a mutant whose target is a host-declared source, or whose search lies in a host-declared region
-  (T.X), is a kill obligation only on the runs of its declared families, and a row declared wholly to one half,
-  every named killer of which is declared to that half, is a kill obligation only on runs that natively evaluate
-  that half; other runs record `owed:<family>` or `owed:<half>`, never a skip (D-167, D-168). A half-declared
-  node is a named killer only of a row declared wholly to its half, so no row mixes portable and half-declared
-  killers, and the live mutants of
-  [Linux live and clean acceptance](phase-12-linux-live-and-clean-acceptance.md) are such rows of the
-  `linux-live` half (D-179).
+- K6 (stage 1, except the host-declared-region part at stage 2, D-162): a mutant whose target is a host-declared
+  source, or whose search lies in a host-declared region (T.X), is a kill obligation only on the runs of its
+  declared families, and a row declared wholly to one half, every named killer of which is declared to that half, is
+  a kill obligation only on runs that natively evaluate that half; other runs record `owed:<family>` or
+  `owed:<half>`, never a skip (D-167, D-168). A half-declared node is a named killer only of a row declared wholly
+  to its half, so no row mixes portable and half-declared killers, and the live mutants of
+  [Linux live and clean acceptance](phase-12-linux-live-and-clean-acceptance.md) are such rows of the `linux-live`
+  half (D-179).
 - K7 (stage 2): a generated killer runs under the seed, size and count of a ratcheted row that names it, and its
   kill is judged under that seed; the baseline also runs it once with a seed derived from r's nonce, which a
   failure prints (D-174, D-176).
@@ -684,8 +721,8 @@ verdict, and T.F names its owner. An owed item that p receives
 is derived (E5), pass there natively and satisfy T.E at p's stage; `value` citations, model-backed nodes among
 them, never discharge it. Until then that half has a gap (V3), which never enters the source phase's verdict
 (D-159). R20's native observations are read per half: a self-verifying phase keeps at least one `real` or
-`observer` citation on each half of its lane, and a half with none has a gap (V3), while the rest of its
-evidence may be `value` evidence against conformant environment models (D-175).
+`observer` citation on each half of its lane that is evidence of that half (E5, D-184), and a half with none has a
+gap (V3), while the rest of its evidence may be `value` evidence against conformant environment models (D-175).
 
 The verdict is `pass`, `awaiting:<half>`, `awaiting:setup:<capability>`, `awaiting:prerequisite` or `fail`:
 
@@ -698,10 +735,14 @@ The verdict is `pass`, `awaiting:<half>`, `awaiting:setup:<capability>`, `awaiti
 - `fail`: otherwise.
 
 When several halves or capabilities qualify, the verdict names the first such half in the T.O half order, as its
-`awaiting:setup:<capability>` when that half's probe reports absence, and the `phase-failure` lines list every
-gap. A half with no current stored receipt, or whose probe reports absence, prints `absent` in the `halves=`
-field (T.O). A probe judges its capability only on the host that prepares it, so the clean container of the
-`linux-clean` half never evaluates `setup:container-runtime` (D-164).
+`awaiting:setup:<capability>` when that half's probe reports absence, and the `phase-failure` lines list every gap.
+A half with no current stored receipt, or that the run evaluates natively and whose probe reports absence, prints
+`absent` in the `halves=` field (T.O). A half the run does not evaluate natively comes from its current stored
+receipt whatever its probe reports (V8): on a guest gate whose `setup:agents-logged-in` probe reports absence, the
+`linux-live` half of a phase with a current stored receipt that passed prints `stored` and is no gap, and only a
+phase with no such receipt prints it `absent` and is at best `awaiting:setup:agents-logged-in` (D-186). A probe
+judges its capability only on the host that prepares it, so the clean container of the `linux-clean` half never
+evaluates `setup:container-runtime` (D-164).
 
 #### T.I Identity
 
@@ -730,8 +771,9 @@ Every other failure is owned by its locus:
 
 - a planned absence, by the citing phase;
 - a failing, erroring or missing node, by every phase whose evidence citations name it; an uncited present node,
-  by its module's owner and that module's consumers, or, when the node is declared to a half, by the phases whose
-  lanes include that half;
+  by its module's owner and that module's consumers; a half-declared node's failure, and a refusal of its
+  declaration, by its citing phases, its module's owner and that module's consumers on every run, and on a run that
+  natively evaluates that half also by the phases whose lanes include it (D-188);
 - an import or execution failure of a module discovered in the commands, gate-leg or probe directory, by that
   module's owner and, for a probe, by the phases awaiting its capability;
 - collection damage confined to one module, by its consumers;
@@ -770,7 +812,9 @@ PHASE <n> <verdict> status=<s> lane=<lane> host=<family> stage=<1|2> identity=<6
 
 - The halves are `linux`, `windows`, `macos`, `linux-clean` and `linux-live`. A half prints `own` when this run
   evaluated it natively and it passes, `stored` when it comes from a current stored receipt that passed, `absent`
-  when no current stored receipt exists or its probe reports absence, and `failed` otherwise.
+  when no current stored receipt exists or, for a half this run evaluates natively, its probe reports absence, and
+  `failed` otherwise; a probe that reports absence never voids the current stored receipt of a half this run does
+  not evaluate natively (V8, D-186).
 - Failures follow as `phase-failure <n>: …`, then `sprint <n.m>: ready|open` lines, then one `selection:` line in
   the grammar of T.D.
 - Child-originated `PHASE` and `EVIDENCE` lines are relayed only as `withheld unverified:`, on both streams.
@@ -913,6 +957,11 @@ The definition is complete; each clause is enforced from the sprint that builds 
   on a half of p's lane when it is a kill obligation on that half (T.K K6), and a mutant applicable on no half of
   p's lane is not applicable to p.
 - preparation: as A2 defines it.
+- allowed roots: for a spawn, the run-owned roots, read-only prepared state, the private routing of read-only copies
+  of host-installed tools and the roots of the gate's declared tools, and, for a node declared to `linux-live` on
+  the bound dedicated guest, the installed agent CLIs; for a deletion, the registered run roots (§ Q). The audit
+  hook sees only spawns made from Python, so children that a Haskell executable such as `exe:agentctl-core` starts
+  are bounded instead by the shim `PATH` and the run-owned group or job (P0-36, P0-38, R28.1).
 - unrun: a half that no verified run on a host qualifying it has evaluated, and a phase is unrun on such a half;
   other runs print the half `absent`, and the phase's verdict follows T.V.
 - logged-in: an agent CLI whose status probe succeeds on the bound dedicated guest; on any other host the probe
@@ -932,11 +981,15 @@ The definition is complete; each clause is enforced from the sprint that builds 
 - host-declaration file: `src/agentctl/check/coverage_hosts.toml`.
 - portable node: a node of a test module that is neither host-declared nor declared to a half, so every run
   executes it as evidence of each half of the run's family that the run natively evaluates.
-- half-declared node: a node that the host-declaration file declares to the `linux-clean` or `linux-live` half.
-  It is collected and executed on every run and asserts the branch that its half's sealed qualification
-  requires, and its declaration is admitted only when its records on a run that natively evaluates the half
-  observe that half's resource, a spawn of the installed agent CLI or a clean-state observation (§ O, D-150). A
-  node that starts an agent CLI, logged in or not, lies in a module that
+- half-declared node: a node that the host-declaration file declares to the `linux-clean` or `linux-live` half. It
+  is collected and executed on every run and asserts the branch that its half's sealed qualification requires, and
+  its declaration is admitted only when its records on a run that natively evaluates the half observe that half's
+  resource, a spawn of the installed agent CLI or a clean-state observation (§ O, D-150). The observer record of the
+  installed agent that a live node holds on a qualifying run (S17), and the clean-state observation, are independent
+  witnesses' records of the half's resource, so an admitted half-declared node derives `observer` on its half (E5,
+  D-184). A declaration is judged only on a run that natively evaluates its half, and one whose records there show
+  no such resource is refused; no declaration, admitted or not, moves a failure from its module's owner (T.F), and a
+  refusal is a failure of the node (D-188). A node that starts an agent CLI, logged in or not, lies in a module that
   [Linux live and clean acceptance](phase-12-linux-live-and-clean-acceptance.md) owns and is declared to the
   `linux-live` half (D-179).
 - closure record: a value that T.I replaces with a placeholder, namely a status cell, sprint tag, Remaining Work
@@ -957,7 +1010,7 @@ The definition is complete; each clause is enforced from the sprint that builds 
 - model-backed node: a node that binds an environment model to a declared effect-interpreter parameter, so that
   a model interpreter answers its subject's effect operations; it is `value` evidence and never native. A
   registered stand-in executable that the subject starts through a production native interpreter runs as a
-  run-owned helper process and does not by itself make its node model-backed (§ L, D-175).
+  run-owned helper process and does not by itself make its node model-backed (§ L, D-175, D-183).
 - effect interpreter: the declared parameter through which a subject performs its effects. For Haskell code it
   is a record of operations at the raw OS boundary, `Effects m`, for processes, files, the clock and the
   console, passed through the existing `ExceptT failure m` shells, with one production native interpreter and
@@ -972,9 +1025,11 @@ The definition is complete; each clause is enforced from the sprint that builds 
 - program model: an environment model of an external program, such as tmux, psmux, claude, codex, cargo or an
   installer, installed at an executable path in the modeled process table. It parses its argument vector with
   its own code and never imports a subject renderer, parser or codec (D-173).
-- conformance case: a `value` case that checks an environment model against ratcheted oracle rows, transcript
-  or conformance rows that it loads or streams as JSON to its owner's evaluator subject. An external tool facts
-  row is provenance for such a row, never an expectation, and a test literal never anchors a model (D-174).
+- conformance case: a `value` pytest node that checks an environment model against ratcheted oracle rows, transcript
+  or conformance rows that it loads, and for a Haskell model streams as JSON to its owner's evaluator subject; it
+  starts the evaluator or a stand-in only through the harness spawn entry, so it derives `value` whatever it starts
+  (E5), and a native suite case is never a conformance case. An external tool facts row is provenance for such a
+  row, never an expectation, and a test literal never anchors a model (D-174).
 - transcript row: an append-only oracle row that records the operations sent to a real tool on run-owned
   resources and the tool's observations, with its version, command and host. It is never amended, a new tool
   version appends a row, and a native replay twin re-checks it against the real tool wherever that tool runs on

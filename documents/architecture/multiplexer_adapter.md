@@ -200,7 +200,7 @@ PID and creation identity are verified, and a psmux whose teardown is not namesp
 client runs only in a terminal the test created and attaches only to run-owned servers whose panes emit no OSC 52
 or bell sequence; clipboard and bell one-shots are observed through synthetic test clients, never the OS clipboard
 (D-172). The tmux and psmux behaviour the effect models reproduce is anchored to transcript rows replayed against
-the real tool on private servers (D-177).
+the real tool on private servers (D-174, D-177).
 
 
 ## Related

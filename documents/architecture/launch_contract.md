@@ -91,8 +91,9 @@ After `--` both CLIs read every token as positional, so the WRONG argv hands the
 claude starts without bypass mode: R10 fails while the session looks normal. The oracle rows
 (`tests/unit/test_launch_argv.py::test_launch_argv_matches_oracle`) and the property
 `haskell:agentctl-core-test/Argv/user-order-and-single-flags` hold these rules, and
-`tests/integration/test_agent_real.py::test_help_canaries_list_mandatory_flags` checks that the installed CLIs
-know each mandatory flag while rejecting a nonce-named one.
+`tests/integration/test_agent_real.py::test_help_canaries_list_mandatory_flags`, a conformance case of the agent-CLI
+model, checks against its transcript rows that the modeled CLIs know each mandatory flag while rejecting a
+nonce-named one; the `linux-live` half replays those rows against the installed CLIs (D-172, D-179).
 
 ## Login Refusals
 
@@ -241,9 +242,10 @@ option '--dangerously-skip-permissions'" and exits 1, and claude started as root
 mode. The trampoline's own failures arrive the same way; an agent that exits after the window ends its session
 as tmux ends any pane, under the user's own remain-on-exit setting. The relay is shown with a fake agent that
 prints a nonce line and exits 3 (`tests/e2e/test_launch.py::test_instant_exit_relays_output_and_leaves_nothing`),
-and the real agents' rejections inside the window by running the trampoline directly with logged-out claude and
-codex (`tests/integration/test_agent_argv_real.py::test_final_argv_accepted_logged_out`); a real rejection
-relayed through `agentctl` itself needs a logged-in agent and is proven by no phase.
+and the agents' rejections inside the window by running the trampoline directly against the logged-out agent-CLI
+model (`tests/integration/test_agent_argv_real.py::test_final_argv_accepted_logged_out`, D-178), whose transcript
+rows the `linux-live` half replays against the installed agents; a real rejection relayed through `agentctl` itself
+needs a logged-in agent and is proven by no phase.
 
 A closed terminal can precede child accounting. When tmux has no published status, the process runner reads that
 backend's server pid and sends SIGCHLD to request normal child reaping, then the observer continues waiting for the

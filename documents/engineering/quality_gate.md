@@ -192,8 +192,9 @@ families `Windows`, `Linux` and `Darwin`. A host run omits only the declared sou
 host-declared source is measured on its own family (T.V V6), and a declared family outside its owner's lane is owed
 to a later phase whose lane includes it. An unreadable or invalid manifest, or a declared source missing from the
 census, is a validator failure, and the leg then omits nothing
-(`tests/unit/test_coverage_hosts.py::test_invalid_or_absent_manifest_omits_nothing`). Haskell and C sources close by
-named-reason kills and native accepting and refusing twins instead of the floor (R20.2).
+(`tests/unit/test_coverage_hosts.py::test_invalid_or_absent_manifest_omits_nothing`). Haskell and C sources close
+instead of the floor by named-reason kills, model twins on every run of each family a source executes on and native
+accepting and refusing twins of the thin native layer on its own family (R20.2, D-143).
 
 The constructed coverage-attribution join maps a source's missing statements and branches to its declared phase
 consumers, and refuses an incomplete or ambiguous host source set
@@ -309,9 +310,10 @@ always collected and executed even when their owner is later.
 | Preparation | Missing runtime build dependencies receive typed readiness failures and remedies; the gate never opens installers or prompts, and a missing setup capability is reported absent, leaving the phases that need it at best `awaiting:setup:<capability>` |
 | Resources | Registered short roots, valid ownership/permissions, bounded CPU/memory/storage plan and adequate remaining capacity |
 
-A missing half or capability prints `absent` for the phases that need it, and their verdicts follow T.V: at best
-`awaiting:<half>` or `awaiting:setup:<capability>`, never `pass`. A portable test of host detection can pass
-without claiming the unavailable backend ran.
+A missing half or capability prints `absent` for the phases that need it, unless a current stored receipt supplies a
+half the run does not evaluate natively ([T.V](../../DEVELOPMENT_PLAN/development_plan_standards.md#tv-verdict) V8,
+D-186), and their verdicts follow T.V: at best `awaiting:<half>` or `awaiting:setup:<capability>`, never `pass`. A
+portable test of host detection can pass without claiming the unavailable backend ran.
 Foreign-host requirements never make an earlier Linux phase require Windows and macOS together; each phase
 declares at most one additional hardware family.
 
@@ -323,9 +325,11 @@ or weaker mutant makes migration easier. The Python source discipline and its co
 [code standards](code_standards.md). Their migration includes package code, gate code, tests and boundary stubs.
 A rule is mechanically claimed only when its accepting/refusing controls and named mutant are part of this gate.
 
-The run environment removes inherited tool overrides and supplies explicit UTF-8, private temporary storage,
-bytecode/cache roots and declared live-auth inputs. Child stdout/stderr drain concurrently as bytes and decode
-explicitly. Logs survive malformed output, parent output encodings and cleanup errors. The retained report
+The run environment removes inherited tool overrides and supplies explicit UTF-8, private temporary storage and
+bytecode/cache roots; declared live inputs reach only nodes declared to the `linux-live` half on the bound dedicated
+guest ([§ Q](../../DEVELOPMENT_PLAN/development_plan_standards.md#q-containment-and-user-state-protection)). Child
+stdout/stderr drain concurrently as bytes and decode explicitly. Logs survive malformed output, parent output
+encodings and cleanup errors. The retained report
 preserves the original failure and attaches finalizer failures rather than replacing one traceback with another.
 Tool/build/mutation deadlines are declared resource bounds and do not change assertions or evidence obligations;
 the Python leg deadline is the bound that decision D-139 records.
@@ -405,12 +409,15 @@ ratchet and the native host family. The stage-2 checkers are deliverables of
 [Python discipline and gate integrity](../../DEVELOPMENT_PLAN/phase-1-python-discipline-and-gate-integrity.md),
 and an earlier line keeps the stage it prints.
 
-The non-disruptive gate environment of [§ Q](../../DEVELOPMENT_PLAN/development_plan_standards.md#q-containment-and-user-state-protection) is planned work of [Governance and phase evidence](../../DEVELOPMENT_PLAN/phase-0-governance-and-phase-evidence.md): the run's parent is to observe host facts
-once and seal them for every child, so the host fixture starts no agent CLI or multiplexer; the pytest leg, nested
-sessions and every killer child are to run with run-owned homes, a `PATH` of run-owned shims and private
-multiplexer roots; every killer is to have a deadline that reaps its descendants; and evidence classes are to be
-derived from nonce-bound records of production native interpreters, so a model-backed node is never native (rows
-P0-34 to P0-39). A model-backed kill counts only in a run in which its model is conformant, a check of
+The non-disruptive gate environment of
+[§ Q](../../DEVELOPMENT_PLAN/development_plan_standards.md#q-containment-and-user-state-protection) is planned work
+of [Governance and phase evidence](../../DEVELOPMENT_PLAN/phase-0-governance-and-phase-evidence.md): the run's
+parent is to observe host facts once and seal them for every child, so the host fixture starts no agent CLI or
+multiplexer; the pytest leg, nested sessions and every killer child are to run with run-owned homes, a `PATH` of
+run-owned shims and private multiplexer roots; every killer is to have a deadline that reaps its descendants; and
+evidence classes are to be derived from nonce-bound records of production native interpreters and from each node's
+imports, so a model-backed node is never native (rows P0-34 to P0-39). A model-backed kill counts only in a run in
+which its model is conformant, a check of
 [Python discipline and gate integrity](../../DEVELOPMENT_PLAN/phase-1-python-discipline-and-gate-integrity.md).
 
 

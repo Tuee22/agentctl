@@ -38,8 +38,9 @@ with its locus, so later-only work never changes an earlier verdict. Final produ
 subject and a current receipt for every half.
 
 Behavior is proven model-first: unchanged production code runs through declared effect interpreters against
-conformant environment models, and only the thin native layer, private multiplexer servers and the harness
-provisioning earn `real` evidence ([§ T](development_plan_standards.md#t-unspoofable-evidence-and-phase-verdicts)).
+conformant environment models, and only production native interpreters acting on run-owned helper processes,
+registered stand-ins among them, private multiplexer servers and the harness provisioning earn `real` evidence
+([§ L](development_plan_standards.md#l-evidence-classes-and-what-cannot-count)).
 Testing is non-disruptive: every test touches only the closed list of
 [§ Q](development_plan_standards.md#q-containment-and-user-state-protection), the same suite runs on every host
 while each host family supplies its own halves, and live acceptance with logged-in agents runs only on the bound
@@ -100,6 +101,7 @@ observation already exists.
 | R27 | Agents select, activate and close phases only from verified verdicts and the computed selection line; regressed, awaiting and blocked are computed, never authored, and an absent half or capability blocks only the phases awaiting it. | `will allow agents to proceed from phase to phase without human involvement` | [Sprint 0.4](phase-0-governance-and-phase-evidence.md) | value; real | `documents/engineering/quality_gate.md` | `tests/oracles/phase_verdicts.toml` |
 | R28 | Tests touch only the closed list. Host facts are observed once. No agent CLI is probed or started outside the guest's live half. These mechanics are family-independent; the Darwin confirmation is owed to macOS acceptance. | `won't disrupt other tasks running on the windows machine` | [Sprint 0.5](phase-0-governance-and-phase-evidence.md) | value; observer; owed | `DEVELOPMENT_PLAN/development_plan_standards.md` | `tests/oracles/host_lanes.toml` |
 | R28.1 | Native Windows runs disturb nothing they did not create (job containment, consoles, psmux teardown, no registry or clipboard writes) and never need a host restart. | `(psmux sessions, claude/codex sessions, running VMs)` | [Sprint 9.1](phase-9-windows-toolchain-and-psmux-build.md) | value; real; observer | `documents/operations/validation_runbook.md` | `tests/oracles/host_lanes.toml` |
+| R28.2 | Tests end each psmux session they start by its exact target after its registry PID and creation identity are verified, never send `kill-server` to psmux and refuse a psmux whose teardown is not namespace-scoped. | `private tmux/psmux servers under unique run-owned names that never attach to existing sessions` | [Sprint 10.3](phase-10-windows-backend-qualification.md) | real; observer | `documents/architecture/multiplexer_adapter.md` | `tests/oracles/backend_profiles.toml` |
 | R29 | Effectful Haskell behaviour is validated against pure environment models through declared effect interpreters, with Haskell test tools, identically on every host. | `leverage pure functional logic using haskell's test tools to validate correct behaviour` | [Sprint 3.3](phase-3-haskell-runtime-and-platform-policy.md) | value; real | `documents/engineering/code_standards.md` | `tests/oracles/requirements.toml` |
 | R29.1 | Models are registered, independent, conformance-anchored to ratcheted rows and checked by model mutants. A model-backed kill counts only with a conformant model. | `you can use pure functional models as required to mock a rich, realistic envrionment` | [Sprint 1.3](phase-1-python-discipline-and-gate-integrity.md) | value; real | `documents/engineering/testing.md` | `tests/oracles/python_discipline.toml` |
 
@@ -112,6 +114,11 @@ superseded binding and Hyper-V route and the diagnostic VirtualBox and WSL obser
 R1 closes in [Sprint 12.2](phase-12-linux-live-and-clean-acceptance.md) on the clean Debian path. Its clause on
 private source-built Windows psmux and toolchains is evidenced by R23, which closes in
 [Sprint 9.3](phase-9-windows-toolchain-and-psmux-build.md), so R1's closure never claims Windows provisioning.
+
+R28.1 closes in [Sprint 9.1](phase-9-windows-toolchain-and-psmux-build.md) on the job arm. Its psmux teardown
+clause is evidenced by R28.2, which closes in [Sprint 10.3](phase-10-windows-backend-qualification.md), so for
+psmux the closure of R28.1 claims only the job arm's breakaway rule for registry-tracked servers
+([D-187](rationale.md#current-decision-precedence)).
 
 R14 preserves its protected wording. Its independent phase/lane verdicts are the per-phase `PHASE` lines of
 [T.O](development_plan_standards.md#to-output), whose `halves=` field reports each half of the phase's lane, and its

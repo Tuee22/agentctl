@@ -82,7 +82,7 @@ Verify source-only wheel/sdist contents, installed Click entry point, pinned bui
 
 #### Validation
 
-Install the owned package in isolated Linux storage and verify first-run/warm reuse and raw commands. Refuse a shipped native runtime artifact, missing source/patch resource, hidden Python file, stale receipt or residual deletion row. Publishing remains outside the gate.
+Build the wheel and sdist in-process in a run-owned root and inspect them offline, materializing the wheel's RECORD there with no installer to check the Click entry point, source/patch resources and raw commands; a fresh pipx installation, its first run and warm reuse are the prepared `linux-clean` Stage A installation that [Linux live and clean acceptance](phase-12-linux-live-and-clean-acceptance.md) re-observes under its nonce, and no test body runs pipx, pip or another installer or reaches beyond loopback ([§ Q](development_plan_standards.md#q-containment-and-user-state-protection), D-172). Refuse a shipped native runtime artifact, missing source/patch resource, hidden Python file, stale receipt or residual deletion row. Publishing remains outside the gate.
 
 Every node in **Validation tests** passes in a verified run and every named mutant is killed per [T.K](development_plan_standards.md#tk-kill) at stage 2.
 

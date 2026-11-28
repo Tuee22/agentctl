@@ -104,9 +104,13 @@ The `linux-clean` half begins from pipx/Python in a clean Debian container built
 [Debian tmux and multiplexer](../../DEVELOPMENT_PLAN/phase-4-debian-tmux-and-multiplexer.md), observes initial
 dependency absence under the run nonce rather than a hand-written clean fact, prepares through the public
 application and runs `agentctl check`. The `linux-live` half separately needs logged-in agents
-([T.X](../../DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms)). Windows cold acceptance uses an owned native
-Windows environment with declared installer privilege. Receipts identify actual actions, before/after facts,
-versions and executable hashes; they are not manually asserted pristine-host certificates.
+([T.X](../../DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms)). On Windows, cold, partial and failing
+installations come from installer and toolchain models, the harness provisioning performs the cold build on a
+host's first run in its validation-only private root and re-checks it idempotently afterwards, and no disposable OS
+environment supplies setup or evidence (D-171, D-180); a cold Visual Studio Build Tools installation stays
+unobserved ([T.C](../../DEVELOPMENT_PLAN/development_plan_standards.md#tc-ceiling) C9). Receipts identify actual
+actions, before/after facts, versions and executable hashes; they are not manually asserted pristine-host
+certificates.
 
 A Windows workstation supplies the Linux halves through a dedicated, resource-budgeted Debian VirtualBox VM and a
 verified bind mount of the same checkout, and the clean container runs on the container runtime that one-time

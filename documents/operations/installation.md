@@ -58,6 +58,10 @@ A commit, staged index or clean worktree is never required for editable developm
 5. Only after prerequisites and authentication checks succeed does the application create the agent session.
    Re-running a live session reattaches under the session contract rather than reinstalling dependencies.
 
+The source build compiles the native test suites too, so their QuickCheck dependency is part of the package's
+dependency closure at the pinned index-state (D-176). Validation builds use a private dedicated cabal store and a
+prepared offline index, and never update a shared store or the index (D-172).
+
 Warm accepted inputs cause no redundant package-manager action, source download or native build. Concurrent
 commands share a lock and reuse the accepted winner. A failed install/build publishes nothing and retains
 previous immutable entries. Preparation requiring restart, unavailable privilege or policy permission stops

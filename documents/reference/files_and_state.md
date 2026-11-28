@@ -162,6 +162,11 @@ writes `<state>/virtualbox-binding.json` in the guest with mode 0600; the
 [validation runbook](../operations/validation_runbook.md) owns the binder contract and the exact observed
 evidence.
 
+On Windows the harness provisioning leg keeps agentctl's private Rust toolchain and psmux candidate in a
+validation-only private root under `<state>/validation/`, separate from the application's own toolchain root. The
+first run on a machine fills it and later runs re-check it in place; no run changes a `PATH`, profile or default,
+and no setup restarts the host (D-171, D-180).
+
 ## Related
 
 - [installation.md](../operations/installation.md) — installation and safe removal.

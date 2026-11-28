@@ -28,7 +28,7 @@ latest stored receipt of a verified run with equal identities
 | `windows` | Native Windows on this host |
 | `macos` | Native Darwin hardware |
 | `linux-clean` | A clean Debian container of the container runtime in the dedicated guest |
-| `linux-live` | The dedicated guest or a native Debian host, with logged-in agents |
+| `linux-live` | Only the bound dedicated guest ([T.X](../../DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms)), with logged-in agents; a native Debian host supplies only the `linux` half (D-179, D-186) |
 
 The plan README's [Validation Hosts](../../DEVELOPMENT_PLAN/README.md#validation-hosts) table records which halves
 and setup capabilities are available; it changes selection, never a verdict. A half that no host supplies prints
@@ -43,16 +43,16 @@ manager, sudo, login command or installer. Ordinary checks neither prompt nor an
 
 ## Dedicated VirtualBox VM
 
-On Windows, use a Debian VM dedicated to agentctl. Observe its identity, host and guest capacity, configured
-CPU and memory allocation, storage and swap, with host headroom and observed usage when practical.
-Keep VM state and build outputs on dedicated storage. Install and verify the dependencies needed for the selected
-work, and give the guest agent credentials as [Agent Credentials in the VM](#agent-credentials-in-the-vm)
+On Windows, use a Debian VM dedicated to agentctl. Observe its identity, host and guest capacity, configured CPU
+and memory allocation, storage and swap, with host headroom and observed usage when practical. Keep VM state and
+build outputs on dedicated storage. Install and verify the dependencies needed for the selected work, and, for a
+live-triggered run, give the guest agent credentials as [Agent Credentials in the VM](#agent-credentials-in-the-vm)
 describes. Do not alter other VMs, projects or existing sessions. Expose the live checkout to the guest and bind
 mount it; prove source identity, complete byte census agreement, two-way fresh nonce visibility including unstaged
 and untracked state, ordinary read/write and owned-sentinel cleanup. Observe and record the mount's
 permission-change, lock, case and symlink behavior as mount facts; they are not qualification prerequisites, and
-tests needing POSIX filesystem semantics use dedicated Linux roots. When any of these proofs is missing, the binding
-is not established: do not run the guest gate, so the halves it would evaluate stay unrun
+tests needing POSIX filesystem semantics use dedicated Linux roots. When any of these proofs is missing, the
+binding is not established: do not run the guest gate, so the halves it would evaluate stay unrun
 ([T.X](../../DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms),
 [§ A](../../DEVELOPMENT_PLAN/development_plan_standards.md#a-well-ordered-constructive-narrative) A2), and report
 the missing proof; a run on the bound checkout without a current binding receipt fails
@@ -115,12 +115,21 @@ Agent credentials reach the guest only this way, and no credential content enter
    and settings, and the host stays the single writer of refreshed tokens.
 4. Run each agent's status probe, `claude auth status` and `codex login status`; an agent whose probe succeeds is
    logged-in ([T.X](../../DEVELOPMENT_PLAN/development_plan_standards.md#tx-terms)).
-5. If a probe fails or the tokens desynchronize, replace those two symlinks with copies of the host files, mode
-   0600, keep the host originals intact and record the choice in the host-facts diagnostics.
+5. If a probe fails while the shares are attached, or the tokens desynchronize, replace those two symlinks with
+   copies of the host files, mode 0600, keep the host originals intact and record the choice in the host-facts
+   diagnostics.
+
+Perform these steps only for a guest gate or focused rerun that a live-half trigger of the
+[testing-cost method](../../AGENTS.md#testing-cost-method) calls for, and once it finishes remove the symlinks or
+copies, then the shares, with `VBoxManage sharedfolder remove <vm> --name=<share> --transient`
+([external tool facts](../reference/external_tool_facts.md)). On every other guest gate the `setup:agents-logged-in`
+probe reports absence, the live nodes take their refusal branch and no live mutant is a kill obligation
+([T.K](../../DEVELOPMENT_PLAN/development_plan_standards.md#tk-kill) K6, D-186).
 
 Never run a login command or send login keystrokes. While an agent is not logged-in, its logged-out branch still
-runs, the `linux-live` half prints `absent`, and each phase that requires that half is at best
-`awaiting:setup:agents-logged-in` ([T.V](../../DEVELOPMENT_PLAN/development_plan_standards.md#tv-verdict)).
+runs and the run does not evaluate the `linux-live` half natively: a phase with a current stored `linux-live`
+receipt reads the half from it ([T.V](../../DEVELOPMENT_PLAN/development_plan_standards.md#tv-verdict) V8, D-186),
+and any other phase that requires that half prints it `absent` and is at best `awaiting:setup:agents-logged-in`.
 
 ## One-Time Host Setup
 
@@ -131,10 +140,10 @@ at best `awaiting:setup:<capability>` ([T.V](../../DEVELOPMENT_PLAN/development_
 
 | Capability | Agent action |
 |---|---|
-| `setup:agents-logged-in` | Install the claude and codex CLIs in the dedicated guest, on the `PATH` the guest gate run inherits, and share their credentials as [Agent Credentials in the VM](#agent-credentials-in-the-vm) describes; the application itself never installs an agent CLI or logs it in |
+| `setup:agents-logged-in` | Install the claude and codex CLIs in the dedicated guest, on the `PATH` the guest gate run inherits, and share their credentials for each live-triggered run as [Agent Credentials in the VM](#agent-credentials-in-the-vm) describes; the application itself never installs an agent CLI or logs it in |
 | `setup:msvc-build-tools` | Install Visual Studio Build Tools and the Windows SDK on the Windows host with an explicit component plan, quietly and without a restart |
 | `setup:container-runtime` | Install a container runtime from the guest's Debian archives, such as `podman`, which builds the clean recipe without a daemon and runs rootless for the guest user, for the `linux-clean` half |
-| `setup:agent-permissions` | Maintain the Claude Code allowlist in the user-level `~/.claude/settings.json`, outside the checkout, limited to ssh to the dedicated VM, `VBoxManage` for that VM, the binder, `agentctl` and deletion of verified cache paths, with no wildcard grant |
+| `setup:agent-permissions` | Maintain the Claude Code allowlist in the user-level `~/.claude/settings.json`, outside the checkout, limited to ssh to the dedicated VM, `VBoxManage` for that VM, the binder, `agentctl` and deletion of verified cache paths, with no wildcard grant; an edit of that file also reaches the user's running Claude Code sessions |
 
 [External tool facts](../reference/external_tool_facts.md) records the interfaces these actions use. Setup never
 runs a login command or sends login keystrokes, never changes another VM or session, grants no wildcard permission
@@ -144,9 +153,10 @@ restart the host cannot grant without disturbing existing environments stays abs
 No setup ever restarts the host. Native runs on the Windows host or the Mac wait until the non-disruptive gate
 environment and, on Windows, its job containment arm are in place, and until then all testing runs in the dedicated
 guest (D-181). Build parallelism stays within the resource plan so running VMs keep headroom. The `linux-live` half
-runs only on the triggers of the [testing-cost method](../../AGENTS.md#testing-cost-method). The Windows harness
-provisioning leg is the only gate step outside the live half that uses the network, and only for pinned,
-digest-checked downloads (D-180).
+runs only on the triggers of the [testing-cost method](../../AGENTS.md#testing-cost-method), because the guest
+holds agent credentials only for those runs ([Agent Credentials in the VM](#agent-credentials-in-the-vm)). The
+Windows harness provisioning leg is the only gate step outside the live half that uses the network, and only for
+pinned, digest-checked downloads (D-180).
 
 ## Quantitative Resource Plan
 
